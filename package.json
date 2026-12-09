@@ -1,0 +1,23 @@
+{
+  "name": "pulsegrid-saas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Modern SaaS Landing Page & Dashboard with Next.js, Node.js/Express, Docker Postgres, and Supabase CLI migrations",
+  "scripts": {
+    "dev": "concurrently -n WEB,API -c cyan,green \"npm --prefix frontend run dev\" \"npm --prefix backend run dev\"",
+    "dev:web": "npm --prefix frontend run dev",
+    "dev:api": "npm --prefix backend run dev",
+    "build": "npm --prefix frontend run build",
+    "install:all": "npm install && npm --prefix frontend install && npm --prefix backend install",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f postgres",
+    "db:migrate": "npx supabase db push --db-url postgresql://postgres:postgres@localhost:5432/app_db",
+    "db:seed": "docker compose exec -T postgres psql -U postgres -d app_db -f /seed/seed.sql",
+    "supabase:status": "npx supabase status"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "supabase": "^2.22.6"
+  }
+}
